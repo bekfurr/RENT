@@ -34,10 +34,10 @@ export const analyzeCarImage = async (imageFile) => {
   if (!geminiApiKey) {
     throw new Error("Gemini API kaliti sozlanmagan! Sozlamalar bo'limidan kalitni kiriting.");
   }
-  
+
   const genAI = new GoogleGenerativeAI(geminiApiKey);
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-  
+  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
+
   const imagePart = await fileToGenerativePart(imageFile);
   const prompt = `You are a professional car specialist. Analyze this image of a vehicle. Search your knowledge to identify its specifications.
 Return a valid JSON object representing the car's details. Return ONLY the JSON object, do not wrap it in markdown code fences or add introductory text.
@@ -75,7 +75,7 @@ export const getCarRecommendations = async (carsList, userRequest) => {
   }
 
   const genAI = new GoogleGenerativeAI(geminiApiKey);
-  const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+  const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
 
   const prompt = `You are a virtual AI Rental Assistant for our website. Your job is to analyze this list of available rental cars in our database:
 ${JSON.stringify(carsList, null, 2)}
